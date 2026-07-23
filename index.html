@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hakan — Employability Skills Log | BSc (Hons) Business Management, Ravensbourne University London</title>
+<style>
+  :root{
+    --ground:#0b0e13;
+    --ground-2:#060910;
+    --panel:#101a2e;
+    --panel-2:#0d1524;
+    --volt:#c8f542;
+    --txt:#e8ecf2;
+    --muted:#b9c6d9;
+    --line:#39445e;
+    --rail-w:76px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;background:#0b0e13;}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--txt);
+    background:var(--ground);
+    line-height:1.65;
+    margin-left:var(--rail-w);
+  }
+  h1,h2,h3,h4,.name,.rn,.num{
+    font-family:"Arial Narrow","Segoe UI Semibold","Segoe UI",Arial,system-ui,sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.02em;
+  }
+
+  /* ---- fixed side rail (numbers nav) ---- */
+  .rail{
+    position:fixed;top:0;left:0;bottom:0;width:var(--rail-w);
+    background:var(--ground-2);
+    display:flex;flex-direction:column;align-items:stretch;
+    padding-top:14px;z-index:40;
+  }
+  .rail a{
+    display:block;text-align:center;text-decoration:none;
+    color:#ffffff;padding:13px 4px 11px;
+    border-left:5px solid transparent;
+  }
+  .rail a:hover,.rail a:focus{border-left-color:var(--volt);background:var(--panel-2);}
+  .rn{display:block;font-size:20px;font-weight:900;line-height:1;}
+  .rt{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-top:4px;color:#8fa0b8;}
+  .rail .rail-cap{margin-top:auto;padding:10px 6px 14px;text-align:center;color:var(--volt);font-size:9px;letter-spacing:.18em;text-transform:uppercase;}
+
+  /* ---- masthead ---- */
+  .mast{
+    background:var(--panel);color:#ffffff;
+    border-bottom:10px solid var(--volt);
+    padding:56px 0 46px;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 28px;}
+  .kick{
+    display:inline-block;font-size:15px;font-weight:800;letter-spacing:.28em;
+    color:var(--volt);border:2px solid var(--volt);
+    padding:6px 14px;margin-bottom:22px;
+  }
+  .name{
+    font-size:clamp(52px,9vw,92px);font-weight:900;line-height:.95;
+    letter-spacing:.01em;margin-bottom:10px;color:#ffffff;
+  }
+  .sid{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0b0e13;
+    background:var(--volt);display:inline-block;padding:4px 12px;margin-bottom:16px;}
+  .course{font-size:17px;color:var(--muted);margin-bottom:14px;}
+  .units{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;}
+  .units span{border:2px solid var(--volt);color:#ffffff;padding:4px 12px;font-weight:800;font-size:13px;letter-spacing:.12em;}
+  .tag{
+    max-width:640px;font-size:19px;line-height:1.5;color:var(--txt);
+    border-left:6px solid var(--volt);padding-left:18px;
+  }
+
+  /* ---- sections ---- */
+  main{display:block;}
+  section{padding:54px 0 10px;scroll-margin-top:70px;}
+  .shead{display:flex;align-items:flex-end;gap:18px;margin-bottom:26px;}
+  .num{
+    flex:0 0 auto;width:66px;height:66px;background:var(--volt);color:#0b0e13;
+    font-size:30px;font-weight:900;display:grid;place-items:center;
+    border-bottom:7px solid #ffffff;
+  }
+  .shead h2{font-size:clamp(24px,4vw,34px);font-weight:900;color:#ffffff;line-height:1.05;padding-bottom:6px;flex:1 1 auto;border-bottom:3px solid var(--volt);}
+  .modlabel{
+    display:inline-block;background:var(--volt);color:#0b0e13;
+    font-weight:700;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;
+    padding:6px 14px;margin-bottom:18px;
+  }
+  section p{margin-bottom:16px;max-width:72ch;}
+
+  /* skill blocks */
+  .skill{border-left:6px solid var(--volt);padding:2px 0 2px 20px;margin:0 0 26px;}
+  .skill h3,.skill h4{
+    font-size:17.5px;font-weight:900;color:#ffffff;margin-bottom:8px;letter-spacing:.05em;
+  }
+  .skill h3::before,.skill h4::before{
+    content:"";display:inline-block;width:11px;height:11px;background:var(--volt);
+    margin-right:10px;vertical-align:baseline;
+  }
+  .parthead{font-size:15px;font-weight:900;color:var(--volt);letter-spacing:.16em;margin:34px 0 18px;border-bottom:2px solid var(--line);padding-bottom:6px;}
+
+  /* reflection panels */
+  .panel{
+    background:var(--panel);color:var(--txt);
+    border-top:7px solid var(--volt);
+    padding:28px 30px;margin:6px 0 30px;
+  }
+  .panel p{color:var(--txt);max-width:none;}
+  .panel .modline{color:var(--volt);font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;}
+  .panel p:last-child{margin-bottom:0;}
+
+  .convo{border:2px solid var(--line);padding:26px 28px;margin:6px 0 30px;}
+  .convo .modline{color:var(--volt);font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;}
+  .convo p{max-width:none;}
+  .convo p:last-child{margin-bottom:0;}
+
+  .prompts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:0 0 30px;}
+  .prompts .cell{border:2px solid var(--line);padding:20px 22px;}
+  .prompts .cell p{margin:0;max-width:none;}
+  .q{color:var(--volt);font-weight:900;text-transform:uppercase;letter-spacing:.06em;}
+
+  /* refs */
+  .refs{list-style:none;margin:0 0 30px;}
+  .refs li{border-left:4px solid var(--line);padding:2px 0 2px 16px;margin-bottom:14px;max-width:78ch;}
+
+  footer{
+    background:var(--ground-2);color:var(--muted);margin-top:40px;
+    border-top:8px solid var(--volt);
+    padding:30px 0;font-size:14px;
+  }
+  footer .wrap p{margin:0 0 6px;}
+  footer strong{color:#ffffff;letter-spacing:.08em;text-transform:uppercase;}
+
+  /* ---- mobile: rail becomes a sticky top bar ---- */
+  @media (max-width:880px){
+    body{margin-left:0;}
+    .rail{
+      position:sticky;top:0;left:auto;bottom:auto;width:100%;
+      flex-direction:row;justify-content:center;flex-wrap:wrap;
+      padding:0;
+    }
+    .rail a{flex:0 1 auto;padding:9px 10px 7px;border-left:none;border-bottom:4px solid transparent;}
+    .rail a:hover,.rail a:focus{border-left:none;border-bottom-color:var(--volt);}
+    .rn{font-size:15px;}
+    .rt{font-size:8px;margin-top:2px;}
+    .rail .rail-cap{display:none;}
+    .mast{padding:38px 0 34px;}
+    .shead{align-items:center;gap:14px;}
+    .num{width:52px;height:52px;font-size:24px;border-bottom-width:6px;}
+    .panel,.convo{padding:20px 18px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="rail" aria-label="Page sections">
+  <a href="#about"><span class="rn">01</span><span class="rt">About</span></a>
+  <a href="#bsm24002"><span class="rn">02</span><span class="rt">24002</span></a>
+  <a href="#bsm24003"><span class="rn">03</span><span class="rt">24003</span></a>
+  <a href="#bsm24001"><span class="rn">04</span><span class="rt">24001</span></a>
+  <a href="#refs"><span class="rn">05</span><span class="rt">Refs</span></a>
+  <span class="rail-cap" aria-hidden="true">Hakan</span>
+</nav>
+
+<header class="mast">
+  <div class="wrap">
+    <h1 class="kick">Employability Skills Log</h1>
+    <p class="name">Hakan</p>
+    <p><span class="sid">Student ID: F2605239</span></p>
+    <p class="course">BSc (Hons) Business Management (Level 3), Ravensbourne University London</p>
+    <p class="units"><span>BSM24001</span><span>BSM24002</span><span>BSM24003</span></p>
+    <p class="tag">&ldquo;It struck me that briefing an analysis isn&rsquo;t far off pitching to a sponsor, which is the sports-business route I want.&rdquo;</p>
+  </div>
+</header>
+
+<main>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="shead"><span class="num" aria-hidden="true">01</span><h2>About me</h2></div>
+      <p>I&rsquo;m aiming for a career in sports business once I finish the degree, somewhere in sports marketing, sponsorship or the commercial side of a club.</p>
+    </div>
+  </section>
+
+  <section id="bsm24002">
+    <div class="wrap">
+      <div class="shead"><span class="num" aria-hidden="true">02</span><h2>Reflection &amp; what&rsquo;s next</h2></div>
+      <p class="modlabel">Module: BSM24002 &mdash; Academic and Professional Writing</p>
+      <div class="panel">
+        <p class="modline">Reflective model: Holm and Stephenson (1994)</p>
+        <p>Using Holm and Stephenson&rsquo;s (1994) reflective prompts, I looked back at my A1 presentation on the M&amp;S Paddington Christmas advert. I researched and presented it to the set ten-section structure, doing most of the work on my own and building the case around emotional brand-storytelling, the semiotics of a licensed character and the ethics of selling with a children&rsquo;s favourite. Going into a timed live talk I won&rsquo;t pretend I wasn&rsquo;t nervous, the critical angle felt like a lot to hold together. Once I started, that settled. What actually carried me was sequencing the work properly and not leaving the deadline to chance, and being willing to learn theory I hadn&rsquo;t met before so my claims stood up. It struck me that briefing an analysis isn&rsquo;t far off pitching to a sponsor, which is the sports-business route I want. Next time I&rsquo;d test my timing much earlier and sharpen the ethics point, then take that same evidence-led approach into a real commercial pitch.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="bsm24003">
+    <div class="wrap">
+      <div class="shead"><span class="num" aria-hidden="true">03</span><h2>Employability Skills Log</h2></div>
+      <p class="modlabel">Module: BSM24003 &mdash; Contexts of the Creative Industries</p>
+      <p>I&rsquo;m aiming for a career in sports business once I finish the degree, somewhere in sports marketing, sponsorship or the commercial side of a club. I&rsquo;ve picked three skills the module pushed me on and tied each one to actual work I did.</p>
+
+      <div class="skill">
+        <h3>Research and analysis</h3>
+        <p>Task 1 really tested this. To talk about photography for ten minutes I had to get the whole arc straight in my head first. Fox Talbot and the early process, then Kodak making it something ordinary people could do, the rise of photojournalism, the jump to digital, and now AI-generated images. I read across several sources, worked out which ones I trusted, and laid it all out on a timeline so the story held together. Everything got a Harvard reference so none of it was just me asserting things. That&rsquo;s the same job as researching a sponsorship market before a pitch.</p>
+      </div>
+
+      <div class="skill">
+        <h3>Professional communication and presentation</h3>
+        <p>Both tasks leaned on this. Task 1 was a spoken account to camera, and Task 2 was standing up in the room with the football. I wrote out the order of what I wanted to say, signposted it so people could follow, and rehearsed until I was landing inside the time limit. For the show-and-tell I let the ball do some of the work as a prop; in Task 1 the slides did that job. Talking to camera felt stiff at the start. This matters for where I want to go, because pitching to a sponsor is the same skill under pressure.</p>
+      </div>
+
+      <div class="skill">
+        <h3>Reflective and self-management skills</h3>
+        <p>Task 2 and this log are where I&rsquo;d point. The football isn&rsquo;t flashy, but turning something personal into a structured talk made me think about why I&rsquo;m drawn to sport as a business. Self-management came in holding three tasks together across the term, planning what to do when, and protecting my rehearsal time so it didn&rsquo;t get squeezed out. In a commercial team that reliability, plus knowing your own gaps, counts for a lot.</p>
+      </div>
+
+      <h3 class="parthead">Reflective Summary</h3>
+      <div class="convo">
+        <p class="modline">Module: BSM24003 &mdash; Contexts of the Creative Industries &middot; Reflective model: Ghaye and Lillyman (2010), reflection as conversation</p>
+        <p>I&rsquo;ve written this as a conversation, following Ghaye and Lillyman, so it&rsquo;s me talking things over with myself and with the field I&rsquo;m heading into. So, the experience first. Over this module I gave a recorded account on the history of photography (Task 1) and a show-and-tell on my family&rsquo;s old leather football (Task 2). Talking it over with myself, what surprised me was how much research sits behind ten minutes of looking calm on camera, and that I&rsquo;m a better presenter than I&rsquo;d assumed. Timing and nerves to camera are still my weak spots, though. Looking at where I want to be, research, presenting and managing myself are exactly what sponsorship and commercial sports work asks for. So the next step is simple. I need more practice presenting live, ideally in front of people rather than a lens.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="bsm24001">
+    <div class="wrap">
+      <div class="shead"><span class="num" aria-hidden="true">04</span><h2>Employability Skills Log</h2></div>
+      <p class="modlabel">Module: BSM24001 &mdash; Critical and Creative Thinking</p>
+
+      <h3 class="parthead">Part A &mdash; Skills Log</h3>
+
+      <div class="skill">
+        <h4>Research and information literacy</h4>
+        <p>For the ticket-touting debate (Task 2) I had to gather evidence on secondary ticketing fast. I looked past the first few search results and used the CMA&rsquo;s work on the Oasis 2024 reselling case and the new DMCC Act 2024 rules, not just news headlines. The quiz (Task 1) had questions on judging sources too. Telling a solid source from a noisy one is what I&rsquo;ll need when I&rsquo;m pricing tickets or pitching a sponsorship deal in sport.</p>
+      </div>
+
+      <div class="skill">
+        <h4>Critical thinking and argumentation</h4>
+        <p>The quiz pushed me hard here, with Toulmin&rsquo;s claim/grounds/warrant layout, spotting fallacies, and a bit of decision theory. Then in the debate I had to build both sides of the touting argument and have rebuttals ready, not just my own case. Spotting where the other team&rsquo;s logic was weak, and being honest about mine, made me slow down. In sports marketing you&rsquo;re forever arguing why a partnership is worth the money.</p>
+      </div>
+
+      <div class="skill">
+        <h4>Teamwork and collaboration</h4>
+        <p>Our debate group came from a few different course backgrounds, so we split the roles and made sure everyone got a fair go at speaking. My bit was the sport-resale evidence and a &ldquo;verified fan&rdquo; idea for cutting out the touts. We disagreed a couple of times on what to emphasise and had to talk it through. Most commercial sport happens in mixed teams like that, so I&rsquo;m glad of the practice.</p>
+      </div>
+
+      <div class="skill">
+        <h4>Communication and presentation</h4>
+        <p>I delivered part of the debate using visual aids, then took questions on the spot. Keeping the argument clear under that pressure was honestly the hard part. I learned to cut the waffle and lead with the point. Pitching to a sponsor or a rights-holder is the same skill really. Say it simply, and hold your nerve through the questions.</p>
+      </div>
+
+      <div class="skill">
+        <h4>Time management and self-management</h4>
+        <p>The quiz was 45 minutes in class, so I had to revise the techniques beforehand and pace myself on the day. The debate had its own prep deadlines on top. Juggling both without leaving everything late was a stretch for me. Deadlines and competing demands are normal in events and commercial roles, so I&rsquo;d rather build that habit now.</p>
+      </div>
+
+      <h3 class="parthead">Part B &mdash; Reflective Summary</h3>
+      <p class="modlabel">Module: BSM24001 &mdash; Critical and Creative Thinking &middot; Reflective model: &ldquo;What / Gut / Head / Heart&rdquo;</p>
+      <p>Using the &ldquo;What / Gut / Head / Heart&rdquo; reflective prompts (Gonzalez, 2018; Soosalu, Henwood and Deo, 2019).</p>
+      <div class="prompts">
+        <div class="cell"><p><span class="q">What?</span> Over the last few weeks I sat the critical-thinking quiz and worked through the ticket-touting debate with my group.</p></div>
+        <div class="cell"><p><span class="q">Gut?</span> My honest first reaction to both was nerves. The quiz felt like a lot to do in 45 minutes, and arguing both sides of touting in front of people put me on edge.</p></div>
+        <div class="cell"><p><span class="q">Head?</span> Looking at it more calmly, the two tasks together showed me I&rsquo;m better at structured reasoning than I&rsquo;d given myself credit for, but I do rush when I&rsquo;m anxious. The debate proved I can hold an argument; the quiz proved I can apply a method under time pressure.</p></div>
+        <div class="cell"><p><span class="q">Heart?</span> What stays with me is that I actually enjoyed the touting debate, because it&rsquo;s the kind of real commercial problem I want to work on. For a sports-business career in sponsorship, commercial and fairer fan-first pricing, reasoning clearly and arguing a position well feels like the foundation I&rsquo;m building on.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="refs">
+    <div class="wrap">
+      <div class="shead"><span class="num" aria-hidden="true">05</span><h2>References</h2></div>
+      <ul class="refs">
+        <li>Holm, D. and Stephenson, S. (1994) &lsquo;Reflection &ndash; a student&rsquo;s perspective&rsquo;, in Palmer, A., Burns, S. and Bulman, C. (eds) <em>Reflective Practice in Nursing: The Growth of the Professional Practitioner</em>. Oxford: Blackwell Scientific Publications, pp. 53&ndash;62.</li>
+        <li>Ghaye, T. and Lillyman, S. (2010) <em>Reflection: principles and practice for healthcare professionals</em>. 2nd edn. London: Quay Books.</li>
+        <li>Gonzalez, J. (2018) <em>The Gut-Level Teacher Reflection</em>. Cult of Pedagogy.</li>
+        <li>Soosalu, G., Henwood, S. and Deo, A. (2019) &lsquo;Head, Heart, and Gut in Decision Making&rsquo;, <em>SAGE Open</em>, 9(1).</li>
+        <li>Cottrell, S. (2017) <em>Critical Thinking Skills</em>. 3rd edn. London: Palgrave.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Hakan</strong> &middot; Student ID: F2605239</p>
+    <p>BSc (Hons) Business Management (Level 3), Ravensbourne University London &middot; BSM24001 &middot; BSM24002 &middot; BSM24003 &middot; Employability Skills Log</p>
+  </div>
+</footer>
+
+</body>
+</html>
